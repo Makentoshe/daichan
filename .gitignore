@@ -1,0 +1,15 @@
+.gradle
+build/
+temp/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### Kotlin ###
+.kotlin
+
+*hprof
+.intellijPlatform
