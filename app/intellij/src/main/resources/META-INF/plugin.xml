@@ -7,7 +7,9 @@
     <name>Deep Android Inspection</name>
 
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager. -->
-    <description>sas</description>
+    <description>Custom description test test test test test test</description>
+
+    <vendor>Makentoshe</vendor>
 
     <!-- Product and plugin compatibility requirements. -->
     <depends>com.intellij.modules.platform</depends>
@@ -16,31 +18,9 @@
     <extensions defaultExtensionNs="com.intellij">
         <newProjectWizard.generator implementation="com.makentoshe.dai.app.intellij.wizard.DaiProjectWizard"/>
 
-        <projectViewNodeDecorator
-                implementation="com.makentoshe.dai.app.intellij.decorator.ApkFileDaiProjectViewNodeDecorator"/>
-        <projectViewNodeDecorator
-                implementation="com.makentoshe.dai.app.intellij.decorator.ApkmFileDaiProjectViewNodeDecorator"/>
-        <projectViewNodeDecorator
-                implementation="com.makentoshe.dai.app.intellij.decorator.ApksFileDaiProjectViewNodeDecorator"/>
-        <projectViewNodeDecorator
-                implementation="com.makentoshe.dai.app.intellij.decorator.XapkFileDaiProjectViewNodeDecorator"/>
+        <configurationType implementation="com.makentoshe.dai.app.intellij.configuration.MyRunConfigurationType"/>
 
         <postStartupActivity implementation="com.makentoshe.dai.app.intellij.activity.DaiProjectSetupActivity"/>
-
-        <fileEditorProvider
-                implementation="com.makentoshe.dai.app.intellij.editor.apks.AndroidArchiveFileEditorProvider"/>
-
-        <fileType
-                name="Apk file"
-                implementationClass="com.makentoshe.dai.app.intellij.filetype.AndroidArchiveApkFileType"
-                fieldName="INSTANCE"
-                extensions="apk"/>
-
-        <fileType
-                name="Split Apk file"
-                implementationClass="com.makentoshe.dai.app.intellij.filetype.AndroidArchiveApksFileType"
-                fieldName="INSTANCE"
-                extensions="apks;apkm;xapm"/>
 
     </extensions>
 </idea-plugin>

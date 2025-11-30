@@ -44,21 +44,9 @@ data class XapkAndroidArchive(
 
 val File.asAndroidArchiveOrNull: AndroidArchive?
     get() = when (extension) {
-        "apks" -> {
-            ApksAndroidArchive(file = this)
-        }
-
-        "apk" -> {
-            ApkAndroidArchive(file = this)
-        }
-
-        "apkm" -> {
-            ApkmAndroidArchive(file = this)
-        }
-
-        "xapk" -> {
-            XapkAndroidArchive(file = this)
-        }
-
+        "apks" -> ApksAndroidArchive(file = this)
+        "apk" -> ApkAndroidArchive(file = this)
+        "apkm" -> ApkmAndroidArchive(file = this)
+        "xapk" -> XapkAndroidArchive(file = this)
         else -> null
     }

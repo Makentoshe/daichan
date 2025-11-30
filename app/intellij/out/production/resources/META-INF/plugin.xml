@@ -1,0 +1,26 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.makentoshe.dai.app.demo</id>
+
+    <!-- Public plugin name should be written in Title Case. -->
+    <name>Deep Android Inspection</name>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager. -->
+    <description>Custom description test test test test test test</description>
+
+    <vendor>Makentoshe</vendor>
+
+    <!-- Product and plugin compatibility requirements. -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extension points defined by the plugin. -->
+    <extensions defaultExtensionNs="com.intellij">
+        <newProjectWizard.generator implementation="com.makentoshe.dai.app.intellij.wizard.DaiProjectWizard"/>
+
+        <configurationType implementation="com.makentoshe.dai.app.intellij.configuration.MyRunConfigurationType"/>
+
+        <postStartupActivity implementation="com.makentoshe.dai.app.intellij.activity.DaiProjectSetupActivity"/>
+
+    </extensions>
+</idea-plugin>

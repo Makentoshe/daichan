@@ -4,8 +4,10 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.findOrCreateDirectory
+import com.intellij.openapi.vfs.toNioPathOrNull
 import com.makentoshe.dai.app.intellij.asJavaFile
 import java.io.File
+import java.nio.file.Path
 
 class ProjectDirectory(val rootVirtualDirectory: VirtualFile) {
 
@@ -53,4 +55,10 @@ fun Project.getProjectDirectory(): ProjectDirectory {
     val projectDirectory = File(getProjectSettingsService().state.projectPath)
     val projectVirtualDirectory = LocalFileSystem.getInstance().findFileByIoFile(projectDirectory)
     return ProjectDirectory(projectVirtualDirectory ?: error("Could not find project root"))
+}
+
+fun Project.getProjectPath(): Path {
+    val projectDirectory = File(getProjectSettingsService().state.projectPath)
+    val projectVirtualDirectory = LocalFileSystem.getInstance().findFileByIoFile(projectDirectory)
+    return projectVirtualDirectory?.toNioPathOrNull() ?: error("Could not find project root")
 }

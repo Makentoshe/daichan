@@ -23,6 +23,7 @@ dependencies {
         bundledPlugin("com.intellij.java")
     }
 
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     implementation(project(":app"))
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
